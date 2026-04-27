@@ -20,11 +20,10 @@ export async function shareOnWhatsApp(
 
   const file = new File([blob], filename, { type: "image/png" });
 
-  // @ts-expect-error -- canShare tiplemesi eski TS lib'lerinde yok
-  const canShareFiles = typeof navigator !== "undefined" && navigator.canShare
-    // @ts-expect-error
-    ? navigator.canShare({ files: [file] })
-    : false;
+  const canShareFiles =
+    typeof navigator !== "undefined" &&
+    typeof navigator.canShare === "function" &&
+    navigator.canShare({ files: [file] });
 
   if (canShareFiles && navigator.share) {
     try {
